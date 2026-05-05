@@ -1,0 +1,13 @@
+services:
+    ErdmannFreunde\ContaoEolNoticeBundle\EventListener\SystemMessageListener:
+        arguments:
+            - '@contao.framework'
+            - '@?security.helper'
+            - '%erdmannfreunde_contao_eol_notice.enabled%'
+            - '%erdmannfreunde_contao_eol_notice.warn_before_days%'
+            - '%erdmannfreunde_contao_eol_notice.show_to%'
+            - '%erdmannfreunde_contao_eol_notice.eol_dates%'
+            - '%erdmannfreunde_contao_eol_notice.message_eol%'
+            - '%erdmannfreunde_contao_eol_notice.message_warning%'
+        tags:
+            - { name: contao.hook, hook: getSystemMessages }

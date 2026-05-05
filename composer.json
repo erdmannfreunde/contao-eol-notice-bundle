@@ -1,0 +1,28 @@
+{
+    "name": "erdmannfreunde/contao-eol-notice-bundle",
+    "type": "contao-bundle",
+    "description": "Zeigt Administratoren im Contao-Backend einen Hinweis, wenn die installierte Contao-Version das End-of-Life erreicht hat oder demnächst erreicht.",
+    "keywords": ["contao", "eol", "lts", "backend", "admin"],
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Erdmann & Freunde",
+            "homepage": "https://erdmann-freunde.de"
+        }
+    ],
+    "require": {
+        "php": "^7.4 || ^8.0",
+        "contao/core-bundle": "^4.13 || ^5.0",
+        "symfony/config": "^5.4 || ^6.0 || ^7.0",
+        "symfony/dependency-injection": "^5.4 || ^6.0 || ^7.0",
+        "symfony/http-kernel": "^5.4 || ^6.0 || ^7.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "ErdmannFreunde\\ContaoEolNoticeBundle\\": "src/"
+        }
+    },
+    "extra": {
+        "contao-manager-plugin": "ErdmannFreunde\\ContaoEolNoticeBundle\\ContaoManager\\Plugin"
+    }
+}
