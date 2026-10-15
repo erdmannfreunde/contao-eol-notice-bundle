@@ -6,12 +6,12 @@ namespace ErdmannFreunde\ContaoEolNoticeBundle\EventListener;
 
 use Contao\BackendUser;
 use Contao\CoreBundle\Framework\ContaoFramework;
-use Symfony\Component\Security\Core\Security;
+use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
 
 class SystemMessageListener
 {
     private ContaoFramework $framework;
-    private ?Security $security;
+    private ?TokenStorageInterface $tokenStorage;
     private bool $enabled;
     private int $warnBeforeDays;
     private string $showTo;
@@ -29,7 +29,7 @@ class SystemMessageListener
      */
     public function __construct(
         ContaoFramework $framework,
-        ?Security $security,
+        ?TokenStorageInterface $tokenStorage,
         bool $enabled,
         int $warnBeforeDays,
         string $showTo,
@@ -38,7 +38,7 @@ class SystemMessageListener
         string $messageWarning
     ) {
         $this->framework = $framework;
-        $this->security = $security;
+        $this->tokenStorage = $tokenStorage;
         $this->enabled = $enabled;
         $this->warnBeforeDays = $warnBeforeDays;
         $this->showTo = $showTo;
@@ -102,15 +102,17 @@ class SystemMessageListener
 
     private function getBackendUser(): ?BackendUser
     {
-        // Bevorzugt: Symfony Security (sauberer, funktioniert auch in Contao 5)
-        if (null !== $this->security) {
-            $user = $this->security->getUser();
+        // Bevorzugt: Symfony Token Storage. Das Interface gibt es unverändert von
+        // Symfony 5.4 bis 8 – anders als die Security-Klasse, die in Symfony 7 entfernt wurde.
+        if (null !== $this->tokenStorage) {
+            $token = $this->tokenStorage->getToken();
+            $user = null !== $token ? $token->getUser() : null;
             if ($user instanceof BackendUser) {
                 return $user;
             }
         }
 
-        // Fallback: Contao-Framework (für ältere 4.13-Setups ohne security.helper)
+        // Fallback: Contao-Framework (falls kein Token Storage verfügbar ist)
         $userAdapter = $this->framework->getAdapter(BackendUser::class);
         $user = $userAdapter->getInstance();
 

@@ -6,7 +6,7 @@ Contao-Version das End-of-Life (EOL) erreicht hat oder demnächst erreicht.
 Die Meldung wird über den `getSystemMessages`-Hook auf der Backend-Startseite
 ausgegeben — also dort, wo Contao auch eigene Systemmeldungen anzeigt.
 
-Funktioniert mit **Contao 4.13** und **Contao 5.x**.
+Funktioniert mit **Contao 4.13**, **Contao 5.x** und **Contao 6.x**.
 
 ## Konfiguration
 
@@ -33,6 +33,7 @@ erdmannfreunde_contao_eol_notice:
     '5.4': '2025-02-14'
     '5.5': '2025-08-14'
     '5.6': '2026-02-14'
+    '6.0': '2027-02-14'
   message_eol: |
     <p class="tl_error"><strong>Achtung:</strong> Diese Contao-Installation
     (Version %version%) hat das Support-Ende am %eol_date% erreicht und

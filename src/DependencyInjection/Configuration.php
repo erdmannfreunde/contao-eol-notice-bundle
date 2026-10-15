@@ -47,6 +47,7 @@ class Configuration implements ConfigurationInterface
                         '5.5'  => '2025-08-14', // Non-LTS, EOL mit Release 5.6
                         '5.6'  => '2026-02-14', // Non-LTS, EOL mit Release 5.7
                         '5.7'  => '2030-02-14', // LTS, Security-Support bis 14.02.2030
+                        '6.0'  => '2027-02-14', // Non-LTS, EOL mit Release 6.1
                     ])
                 ->end()
                 ->scalarNode('message_eol')
